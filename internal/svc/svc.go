@@ -12,8 +12,16 @@ import (
 	"github.com/kardianos/service"
 )
 
-// Name is the service identifier.
-const Name = "i-tracker"
+// The service definition. The Windows setup (internal/winsetup) registers the service with exactly these values,
+// so an installation made by the setup and one made by "i-tracker service install" are the same to the SCM.
+const (
+	// Name is the service identifier, also the event log source on Windows.
+	Name        = "i-tracker"
+	DisplayName = "i-Tracker"
+	Description = "i-Tracker – scheduled iperf3 tests with a web interface."
+	// RunArg is the argument the service manager starts the binary with.
+	RunArg = "service-run"
+)
 
 // config returns the service definition; cfgPath only matters for install
 // (start/stop/status find the service by name).
@@ -22,14 +30,14 @@ func config(cfgPath string) *service.Config {
 	if exe, err := os.Executable(); err == nil {
 		wd = filepath.Dir(exe)
 	}
-	args := []string{"service-run"}
+	args := []string{RunArg}
 	if cfgPath != "" {
 		args = append(args, "-config", cfgPath)
 	}
 	cfg := &service.Config{
 		Name:             Name,
-		DisplayName:      "i-Tracker",
-		Description:      "i-Tracker – scheduled iperf3 tests with a web interface.",
+		DisplayName:      DisplayName,
+		Description:      Description,
 		Arguments:        args,
 		WorkingDirectory: wd,
 		Option:           service.KeyValue{},

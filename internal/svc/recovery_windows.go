@@ -2,7 +2,7 @@
 
 // recovery_windows.go
 // Service recovery actions and the detached restart used by the self-updater
-// Version: 2026.10.28
+// Version: 2026.11.30
 
 package svc
 
@@ -32,6 +32,12 @@ func EnsureRecovery() error {
 		return err
 	}
 	defer s.Close()
+	return SetRecovery(s)
+}
+
+// SetRecovery sets the restarts after a crash on an open service handle: 10 s, 30 s, then every minute, the count
+// reset after a day without a failure. The Windows setup uses it on the service it registers.
+func SetRecovery(s *mgr.Service) error {
 	return s.SetRecoveryActions([]mgr.RecoveryAction{
 		{Type: mgr.ServiceRestart, Delay: 10 * time.Second},
 		{Type: mgr.ServiceRestart, Delay: 30 * time.Second},

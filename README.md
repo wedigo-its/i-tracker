@@ -94,7 +94,33 @@ and point `geoip.path` to the file. If no file exists there, an existing
 `geoipupdate` default on Linux) is used. A GeoLite2 database placed by hand is
 never replaced by DB-IP.
 
-## Quick start (Windows)
+## Installation
+
+Ready builds are on the [releases page](https://github.com/wedigo-its/i-tracker/releases).
+Every release has `SHA256SUMS.txt` with the digests of its files.
+
+**Windows, installer:** `i-Tracker-Setup-<version>.exe` installs i-Tracker to
+`C:\Program Files\i-Tracker`, registers and starts the Windows service and
+opens the web interface at http://localhost:8000. Running it again on an
+installed machine updates or repairs the installation and keeps configuration
+and data. Should the new version not start, the previous one runs again.
+Remove it in Apps & Features. For scripts and software distribution:
+`--silent` (no window, no browser), `--uninstall`. As a service, i-Tracker
+writes the initial password of `admin` to `initial-admin-password.txt` in the
+program folder.
+
+**Windows, portable:** unpack `i-tracker-<version>-windows-amd64-portable.zip`
+to any folder and run `start.cmd` (or `i-tracker.exe`). `config.yaml`, the
+database and the GeoIP data are created in that folder.
+
+**Linux:** unpack `i-tracker-<version>-linux-amd64.tar.gz` (or `-arm64`), run
+`./i-tracker` in the folder, or install the systemd unit with
+`sudo ./i-tracker service install` (see [Command line and service](#command-line-and-service)).
+
+iperf3 3.17 or newer is needed and not part of the downloads (see
+[Requirements](#requirements)).
+
+## Quick start (Windows, from source)
 
 ```cmd
 start.cmd
@@ -274,6 +300,9 @@ go run ./cmd/i-tracker
 | `internal/auth` | Argon2id passwords, session tokens, CSRF tokens |
 | `internal/config` | `config.yaml`, `IPERF3_*` environment variables |
 | `cmd/i-tracker-feed` | builds the signed update feed of a release (vendor tool, not shipped) |
+| `cmd/i-tracker-setup`, `internal/winsetup`, `internal/setupui`, `internal/appsentry` | the Windows setup: install, update, repair, uninstall, the drawn setup window, the Apps & Features entry |
+| `cmd/i-tracker-setup-build` | builds `i-Tracker-Setup-<version>.exe` around a release build (`build.cmd setup`, vendor tool) |
+| `cmd/i-tracker-package` | the files of a GitHub release in `_release\packages\`: setup, portable zip, Linux archives, `SHA256SUMS.txt` (`build.cmd package`, vendor tool) |
 | `internal/svc` | operating-system service (kardianos/service), recovery actions, detached restart |
 | `internal/selfupdate` | self-update: signed feed, install, automatic rollback |
 | `internal/iperf` | running iperf3, evaluating `--json-stream`, installation |

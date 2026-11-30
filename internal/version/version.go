@@ -3,6 +3,8 @@
 // (see build.cmd), which shows exactly which binary is running.
 package version
 
+import "strings"
+
 // Name is the application's display name.
 const Name = "i-Tracker"
 
@@ -19,3 +21,32 @@ var Version = "dev"
 
 // BuildDate is the build timestamp (2006-01-02 15:04); "dev" for unstamped builds (e.g. go run).
 var BuildDate = "dev"
+
+// Display is a version as the interface shows it: the release with the commit
+// after a hyphen ("v1.0.0.13+0b1c2d3" reads "v1.0.0-0b1c2d3",
+// "v1.0.0.13+0b1c2d3-dirty" reads "v1.0.0-0b1c2d3-dirty"); without a commit
+// the build number takes its place ("v1.0.0.13" reads "v1.0.0-13"). Any other
+// version is returned unchanged. app.js has the same rule (showVersion); the
+// Windows setup uses it for the version in Apps & Features.
+func Display(v string) string {
+	core, commit, _ := strings.Cut(v, "+")
+	suffix := ""
+	if i := strings.IndexByte(core, '-'); i >= 0 {
+		core, suffix = core[:i], core[i:]
+	}
+	parts := strings.Split(strings.TrimPrefix(core, "v"), ".")
+	if len(parts) != 4 {
+		return v
+	}
+	for _, p := range parts {
+		if p == "" || strings.Trim(p, "0123456789") != "" {
+			return v
+		}
+	}
+	i := strings.LastIndexByte(core, '.')
+	id := core[i+1:]
+	if commit != "" {
+		id = commit
+	}
+	return core[:i] + "-" + id + suffix
+}

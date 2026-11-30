@@ -1,0 +1,32 @@
+{
+  "RT_GROUP_ICON": {
+    "APP": {
+      "0000": "setup-icon.png"
+    }
+  },
+  "RT_MANIFEST": {
+    "#1": {
+      "0409": "setup.manifest"
+    }
+  },
+  "RT_VERSION": {
+    "#1": {
+      "0000": {
+        "fixed": {
+          "file_version": "0.0.0.0",
+          "product_version": "0.0.0.0"
+        },
+        "info": {
+          "0409": {
+            "CompanyName": "wedigo it solutions",
+            "FileDescription": "i-Tracker Setup",
+            "InternalName": "i-tracker-setup",
+            "LegalCopyright": "wedigo it solutions",
+            "OriginalFilename": "i-Tracker-Setup.exe",
+            "ProductName": "i-Tracker"
+          }
+        }
+      }
+    }
+  }
+}
