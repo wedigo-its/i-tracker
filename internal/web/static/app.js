@@ -328,6 +328,9 @@ function showTab(tab) {
   currentTab = tab;
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + tab));
   document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  // One page title per page, the name of its tab (kept in its language by applyI18n).
+  const title = document.getElementById('pageTitle');
+  if (title) { title.dataset.i18n = 'nav.' + tab; title.textContent = t('nav.' + tab); }
   if (window.location.hash.slice(1) !== tab) {
     try { history.pushState(null, '', '#' + tab); } catch (e) {}
   }
@@ -411,7 +414,8 @@ window.addEventListener('langchange', () => {
 let statusTimer = null;
 
 // Status icons as inline SVG, never Unicode symbols.
-const ICON_DOT = '<svg class="status-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="currentColor"/></svg>';
+// The header shows a dot in every state, as Acmefyer and Spherifyer do. ICON_ALERT marks the error line in the panel.
+const ICON_DOT = '<svg class="status-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="currentColor"/></svg>';
 const ICON_ALERT = '<svg class="status-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
 
 // loadStatus sums up service health, scheduler and running tests in the status dot.
@@ -448,14 +452,14 @@ async function loadStatus() {
     }
     iperfSetup.update(ip);
     const broken = !ip.available && !ip.installing;
-    if (broken) { cls = 'status-dot-err'; sym = ICON_ALERT; title = t('status.titleBroken'); }
+    if (broken) { cls = 'status-dot-err'; sym = ICON_DOT; title = t('status.titleBroken'); }
     else if (ip.installing) { cls = 'status-dot-warn'; sym = ICON_DOT; title = t('status.titleInstall'); }
     else if (active) { cls = 'status-dot-warn'; sym = ICON_DOT; title = t('status.titleTest'); }
     else { cls = 'status-dot-ok'; sym = ICON_DOT; title = t('status.titleOk'); }
     btn.classList.toggle('has-error', broken);
   } catch (e) {
     if (e instanceof ApiError && e.status === 401) return;
-    cls = 'status-dot-err'; sym = ICON_ALERT; title = t('status.down');
+    cls = 'status-dot-err'; sym = ICON_DOT; title = t('status.down');
     rows = '<div class="sp-row sp-err">' + ICON_ALERT + t('status.down') + '</div>';
     btn.classList.add('has-error');
   }
@@ -738,8 +742,9 @@ const dashboard = {
     if (!d) return;
     const below = this.belowThreshold();
     const pct = this.tests.length ? Math.round(below / this.tests.length * 100) : 0;
+    // KPI tile as in Acmefyer and Spherifyer: label on top, value below, i-Tracker's note small under it.
     const card = (val, lbl, sub, cls = '') =>
-      `<div class="sum-card ${cls}"><div class="val">${val}</div><div class="lbl">${esc(lbl)}</div><div class="sub">${esc(sub)}</div></div>`;
+      `<div class="sum-card"><div class="lbl">${esc(lbl)}</div><div class="val${cls ? ' c-' + cls : ''}">${val}</div><div class="val-sub">${esc(sub)}</div></div>`;
     document.getElementById('dashSummary').innerHTML =
       card(d.total_servers, t('dash.servers'), t('dash.activeCount', { n: d.active_servers })) +
       card(fmt(d.total_tests, 0), t('dash.tests'), t('dash.today', { n: d.tests_today })) +
@@ -1976,7 +1981,7 @@ const adminPage = {
   renderSummary(st) {
     const day = iso => iso ? new Date(iso).toLocaleDateString(locale()) : '–';
     const card = (val, lbl, sub = '') =>
-      `<div class="sum-card"><div class="val">${val}</div><div class="lbl">${esc(lbl)}</div>${sub ? `<div class="sub">${esc(sub)}</div>` : ''}</div>`;
+      `<div class="sum-card"><div class="lbl">${esc(lbl)}</div><div class="val">${val}</div>${sub ? `<div class="val-sub">${esc(sub)}</div>` : ''}</div>`;
     document.getElementById('adminSummary').innerHTML =
       card(fmt(st.total_tests, 0), t('dash.tests'), st.oldest_test ? `${day(st.oldest_test)} – ${day(st.newest_test)}` : t('admin.none')) +
       card(fmt(st.total_traces, 0), 'Traces', t('admin.hops', { n: fmt(st.total_hops, 0) })) +

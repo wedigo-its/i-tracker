@@ -52,14 +52,14 @@ code, .mono { font-family: var(--mono); }
 .ico { width: 16px; height: 16px; flex: none; }
 
 /* ---------- Header ---------- */
-.header { position: sticky; top: 0; z-index: 30; padding: 12px 0;
+.header { position: sticky; top: 0; z-index: 30; padding: 10px 0;
           background: var(--header-bg); backdrop-filter: blur(var(--blur)); -webkit-backdrop-filter: blur(var(--blur));
-          border-bottom: 1px solid var(--border); box-shadow: 0 8px 24px -12px rgb(0 0 0 / .35); }
+          border-bottom: 1px solid var(--border); box-shadow: var(--card-shadow); }
 .header-inner { max-width: var(--max); margin: 0 auto; width: 100%; padding: 0 24px;
                 display: flex; align-items: center; gap: 20px; flex-wrap: nowrap; min-width: 0; }
 .brand { display: flex; align-items: center; gap: 12px; flex: none; }
 /* Gauge logo ported from the old React Logo.tsx; --s is the edge length. No web font. */
-.logo { --s: 40px; display: flex; flex-direction: column; align-items: center; gap: 0; flex: none; }
+.logo { --s: 36px; display: flex; flex-direction: column; align-items: center; gap: 0; flex: none; }
 .logo-gauge { width: var(--s); height: var(--s); position: relative; display: flex; align-items: center; justify-content: center;
               filter: drop-shadow(0 4px 12px rgb(0 0 0 / .15)); }
 .logo-ring { width: 100%; height: 100%; border-radius: 50%; border: calc(var(--s) * 0.1) solid var(--logo-ring); position: absolute;
@@ -95,17 +95,18 @@ code, .mono { font-family: var(--mono); }
 .nav-ico { width: 16px; height: 16px; flex: none; }
 .header .actions { display: flex; align-items: center; gap: 10px; margin-left: auto; flex-wrap: nowrap; }
 
-.nav { display: flex; gap: 4px; min-width: 0; overflow-x: auto; }
-.nav button { background: none; border: none; color: var(--muted); padding: 8px 14px; font-size: 0.875rem; font-weight: 400;
-              cursor: pointer; border-radius: var(--r-sm); font-family: inherit; transition: all .15s; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+/* Tab spacing as in Acmefyer and Spherifyer. */
+.nav { display: flex; gap: 2px; min-width: 0; overflow-x: auto; }
+.nav button { background: none; border: none; color: var(--muted); padding: 8px; font-size: var(--fs-sm); font-weight: 400;
+              cursor: pointer; border-radius: var(--r-sm); font-family: inherit; transition: all .15s; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .nav button:hover { color: var(--heading); background: var(--surface-2); }
 .nav button.active { color: var(--heading); font-weight: 600; background: rgb(var(--accent-rgb) / .16);
                      box-shadow: inset 0 0 0 1px rgb(var(--accent-rgb) / .35); }
 
-.btn { color: var(--on-accent); border: none; padding: 9px 16px; border-radius: var(--r-sm); cursor: pointer; white-space: nowrap;
-       font-size: 0.85em; font-weight: 500; font-family: inherit; display: inline-flex; align-items: center; gap: 7px; justify-content: center;
+.btn { color: var(--on-accent); border: none; padding: 9px 18px; border-radius: var(--r-sm); cursor: pointer; white-space: nowrap;
+       font-size: var(--fs-sm); line-height: normal; font-weight: 400; font-family: inherit; display: inline-flex; align-items: center; gap: 7px; justify-content: center;
        background-image: linear-gradient(135deg, rgb(var(--accent-rgb)) 0%, rgb(var(--accent-rgb) / .75) 100%);
-       box-shadow: 0 8px 24px -8px rgb(var(--accent-rgb) / .55), inset 0 1px 0 color-mix(in srgb, var(--on-accent) 15%, transparent); transition: filter .15s; }
+       box-shadow: 0 8px 24px -8px rgb(var(--accent-rgb) / .55); transition: filter .15s; }
 .btn:hover { filter: brightness(1.12); }
 .btn:disabled { background: var(--neutral-bg); box-shadow: none; color: var(--muted); cursor: default; filter: none; }
 .btn-secondary { color: var(--text); background: var(--surface-2); background-image: none; border: 1px solid var(--border); box-shadow: none; }
@@ -122,17 +123,18 @@ code, .mono { font-family: var(--mono); }
 /* Header dropdowns (status, language, user). */
 .menu { position: relative; display: inline-flex; }
 .menu-panel { position: absolute; right: 0; top: calc(100% + 8px); z-index: 40;
-              min-width: 240px; max-width: 360px; padding: 12px 14px; border-radius: var(--r-md);
+              min-width: 260px; max-width: 380px; padding: 12px 14px; border-radius: var(--r-md);
               background: var(--menu); border: 1px solid var(--border); box-shadow: var(--card-shadow);
-              font-size: 0.82em; color: var(--text); }
+              font-size: var(--fs-sm); color: var(--text); }
 .menu-panel .sp-row { margin-bottom: 5px; display: flex; align-items: flex-start; gap: 6px; flex-wrap: wrap; }
 .menu-panel .sp-row:last-child { margin-bottom: 0; }
 .menu-panel .btn { width: 100%; margin-top: 10px; }
 .sp-label { color: var(--muted); }
 .sp-err { color: var(--crit); word-break: break-word; }
-.status-ico { width: 14px; height: 14px; display: block; }
+/* Status as in Acmefyer and Spherifyer: always a dot, red on a red-tinted button when something is wrong. */
+.status-ico { width: 12px; height: 12px; display: block; }
 .status-dot-ok { color: var(--ok); } .status-dot-warn { color: var(--warn); } .status-dot-err { color: var(--crit); }
-#statusBtn.has-error { border-color: color-mix(in srgb, var(--crit) 50%, transparent); background: var(--crit-bg); }
+#statusBtn.has-error { border-color: var(--crit); background: var(--crit-bg); }
 .user-head { display: flex; align-items: center; gap: 8px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--border); }
 .user-name { font-weight: 600; color: var(--heading); font-size: 1.1em; }
 .menu-item { display: flex; align-items: center; gap: 8px; width: 100%; background: none; border: none; color: var(--text);
@@ -180,17 +182,21 @@ body:not(.read-only) [data-guest-only] { display: none !important; }
 main { flex: 1; width: 100%; max-width: var(--max); margin: 0 auto; }
 .page { display: none; } .page.active { display: block; }
 .section { padding: 24px; }
-.section-title { font-size: var(--fs-title); font-weight: 700; color: var(--heading); padding-left: 12px; margin-bottom: 18px;
-                 border-left: 4px solid var(--accent); }
-.summary { display: flex; flex-wrap: wrap; gap: 14px; padding: 22px 24px 0; }
-.sum-card { flex: 1; min-width: 140px; border-radius: var(--r-lg); padding: 16px 18px; text-align: center;
-            background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--accent);
+/* Page title (one per page) and section titles as in Acmefyer and Spherifyer (typography scale of wedigo-tokens.css). */
+.page-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; padding: 28px 24px 0; }
+.page-title { font-size: var(--fs-xl); line-height: var(--lh-xl); font-weight: 600; color: var(--heading); }
+.section-title { font-size: var(--fs-md); line-height: var(--lh-md); font-weight: 600; color: var(--heading); padding-left: 12px; margin-bottom: 16px;
+                 border-left: 3px solid var(--accent); }
+/* KPI tiles as in Acmefyer and Spherifyer: label on top (14), value below (28, tabular), a state colour only on the value. */
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; padding: 24px 24px 0; }
+.sum-card { min-width: 0; border-radius: var(--r-lg); padding: 20px;
+            display: flex; flex-direction: column; gap: 8px;
+            background: var(--surface); border: 1px solid var(--border); border-top: 2px solid rgb(var(--accent-rgb) / .6);
             box-shadow: var(--card-shadow); }
-.sum-card .val { font-size: var(--fs-kpi); font-weight: var(--fw-num); color: var(--accent); font-variant-numeric: tabular-nums; }
-.sum-card .lbl { font-size: 0.75em; color: var(--muted); margin-top: 4px; }
-.sum-card .sub { font-size: 0.72em; color: var(--faint); margin-top: 2px; }
-.sum-card.warn { border-top-color: var(--warn); } .sum-card.warn .val { color: var(--warn); }
-.sum-card.ok { border-top-color: var(--ok); } .sum-card.ok .val { color: var(--ok); }
+.sum-card .lbl { color: var(--muted); }
+.sum-card .val { font-size: var(--fs-num); line-height: var(--lh-num); font-weight: var(--fw-num); color: var(--heading); font-variant-numeric: tabular-nums; }
+.sum-card .val-sub { font-size: var(--fs-hint); line-height: var(--lh-hint); color: var(--muted); margin-top: -6px; }
+.sum-card .val.c-warn { color: var(--warn); } .sum-card .val.c-ok { color: var(--ok); }
 
 /* Cards modeled on Spherifyer's datastore cards. */
 .ds-header { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
@@ -404,7 +410,7 @@ footer { text-align: center; color: var(--faint); font-size: 0.76em; padding: 18
   .nav button { padding: 8px 12px; }
   .nav button span, .btn-label { display: none; }
   .header .actions { gap: 6px; }
-  .section, .summary { padding-left: 16px; padding-right: 16px; }
+  .section, .summary, .page-head { padding-left: 16px; padding-right: 16px; }
   .grid-2 { grid-template-columns: 1fr; }
 }
 /* Phones: drop the wordmark so logo and actions fit on one row. */
