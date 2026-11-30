@@ -21,11 +21,37 @@ const minMajor, minMinor = 3, 17
 // ErrNotInstalled reports that no executable iperf3 binary was found.
 var ErrNotInstalled = i18n.E("err.iperf.not_installed")
 
-// FindBinary returns the iperf3 path: the configured one, else PATH, on Windows
-// also winget locations (user and machine) and common manual install paths.
+// executableDir is the folder of the running i-tracker binary ("" if unknown); a variable for tests.
+var executableDir = func() string {
+	exe, err := os.Executable()
+	if err != nil {
+		return ""
+	}
+	if real, err := filepath.EvalSymlinks(exe); err == nil {
+		exe = real
+	}
+	return filepath.Dir(exe)
+}
+
+// bundledName is the file name of an iperf3 next to the i-tracker binary: the Windows installer and the
+// portable zip ship iperf3.exe with cygwin1.dll there (2026-11-30), so the service finds it as SYSTEM too.
+func bundledName() string {
+	if runtime.GOOS == "windows" {
+		return "iperf3.exe"
+	}
+	return "iperf3"
+}
+
+// FindBinary returns the iperf3 path: the configured one, else the copy next to the i-tracker binary, else
+// PATH, on Windows also winget locations (user and machine) and common manual install paths.
 func FindBinary(configured string) string {
 	if configured != "" {
 		return configured
+	}
+	if dir := executableDir(); dir != "" {
+		if p := filepath.Join(dir, bundledName()); fileExists(p) {
+			return p
+		}
 	}
 	if p, err := exec.LookPath("iperf3"); err == nil {
 		return p

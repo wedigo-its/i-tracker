@@ -56,7 +56,9 @@ setup with 30 days of history and serves the real interface on it at `http://127
 
 ## Requirements
 
-- **iperf3 version 3.17 or newer** (for `--json-stream`). If iperf3 is
+- **iperf3 version 3.17 or newer** (for `--json-stream`). The Windows installer
+  and the portable Windows zip include iperf3 3.22.1 (`iperf3.exe` with
+  `cygwin1.dll` next to `i-tracker.exe`, found first). Elsewhere, if iperf3 is
   missing (and `iperf.path` is not set), the web interface offers
   administrators to install it after login – via winget on Windows, via the
   available package manager on Linux (apt-get, dnf, yum, zypper, apk, pacman;
@@ -117,8 +119,8 @@ database and the GeoIP data are created in that folder.
 `./i-tracker` in the folder, or install the systemd unit with
 `sudo ./i-tracker service install` (see [Command line and service](#command-line-and-service)).
 
-iperf3 3.17 or newer is needed and not part of the downloads (see
-[Requirements](#requirements)).
+The Windows installer and the portable zip include iperf3. On Linux, install
+iperf3 3.17 or newer yourself (see [Requirements](#requirements)).
 
 ## Quick start (Windows, from source)
 
@@ -167,7 +169,7 @@ former names without prefix still work but log a deprecation warning.
 | `auth.session_ttl` | `IPERF3_AUTH_SESSION_TTL` | – | `12h` (session lifetime without activity, sliding; at least `1m`) |
 | `auth.public_read` | `IPERF3_AUTH_PUBLIC_READ` | – | `true` (read-only guest view without sign-in, see [Sign-in](#sign-in)) |
 | `scheduler.enabled` | `IPERF3_SCHEDULER_ENABLED` | `SCHEDULER_ENABLED` | `true` |
-| `iperf.path` | `IPERF3_IPERF_PATH` | `IPERF3_PATH` | auto-detected (PATH, winget location) |
+| `iperf.path` | `IPERF3_IPERF_PATH` | `IPERF3_PATH` | auto-detected (next to the binary, PATH, winget location) |
 | `iperf.auto_install` | `IPERF3_IPERF_AUTO_INSTALL` | `IPERF3_AUTO_INSTALL` | `false` (the web interface asks first) |
 | `geoip.path` | `IPERF3_GEOIP_PATH` | `GEOIP_PATH` | `geoip/city.mmdb` |
 | `geoip.auto_update` | `IPERF3_GEOIP_AUTO_UPDATE` | – | `true` (download and keep the database up to date) |

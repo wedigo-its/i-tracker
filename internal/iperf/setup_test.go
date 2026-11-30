@@ -81,7 +81,31 @@ func isolateSearch(t *testing.T) string {
 	t.Setenv("PATH", dir)
 	t.Setenv("LOCALAPPDATA", dir)
 	t.Setenv("ProgramFiles", dir)
+	keep := executableDir
+	executableDir = func() string { return dir }
+	t.Cleanup(func() { executableDir = keep })
 	return dir
+}
+
+// TestFindBinaryPrefersTheBundledCopy: an iperf3 next to the i-tracker binary (Windows installer and portable
+// zip, 2026-11-30) wins over PATH, a configured path wins over both.
+func TestFindBinaryPrefersTheBundledCopy(t *testing.T) {
+	isolateSearch(t)
+	onPath := t.TempDir()
+	placeFakeIperf(t, onPath)
+	t.Setenv("PATH", onPath)
+	progDir := t.TempDir()
+	executableDir = func() string { return progDir }
+	if got := FindBinary(""); filepath.Dir(got) != onPath {
+		t.Fatalf("without a bundled copy: %q, want the one on PATH", got)
+	}
+	bundled := placeFakeIperf(t, progDir)
+	if got := FindBinary(""); got != bundled {
+		t.Fatalf("FindBinary = %q, want the bundled %q", got, bundled)
+	}
+	if got := FindBinary(`D:\tools\iperf3.exe`); got != `D:\tools\iperf3.exe` {
+		t.Fatalf("configured path not kept: %q", got)
+	}
 }
 
 // placeFakeIperf copies the test binary to dir as iperf3.

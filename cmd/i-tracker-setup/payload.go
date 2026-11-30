@@ -100,7 +100,9 @@ func parseEntry(from fs.FS, line string) (winsetup.File, error) {
 	if strings.ContainsAny(f.Name, `/\:`) || strings.Contains(f.Name, "..") || f.Name == winsetup.SetupExeName {
 		return winsetup.File{}, fmt.Errorf("payload manifest line %q: name", line)
 	}
-	f.Exec = strings.HasSuffix(strings.ToLower(f.Name), ".exe")
+	// Binaries get ExeSDDL: the programs and the DLL the bundled iperf3.exe loads (2026-11-30), all run as SYSTEM.
+	lowerName := strings.ToLower(f.Name)
+	f.Exec = strings.HasSuffix(lowerName, ".exe") || strings.HasSuffix(lowerName, ".dll")
 	base := payloadRoot + "/" + f.Name
 	switch {
 	case exists(from, base):

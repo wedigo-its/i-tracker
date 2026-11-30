@@ -15,7 +15,7 @@ i-Tracker läuft auf einem Ihrer eigenen Rechner und wird im Browser bedient. Es
 ## requirements | Voraussetzungen
 
 - **Ein Rechner** mit Windows, der dauerhaft läuft, zum Beispiel ein kleiner Server oder eine VM. Mit Docker geht auch Linux, siehe [Installation](#install).
-- **iperf3 ab Version 3.17.** i-Tracker bringt es nicht selbst mit, kann es aber auf Knopfdruck installieren (siehe [Einrichtung](#setup)).
+- **iperf3 ab Version 3.17.** Der Installer und das portable ZIP für Windows bringen iperf3 mit. Auf anderen Systemen installieren Sie es selbst, oder i-Tracker installiert es auf Knopfdruck (siehe [Einrichtung](#setup)).
 - **Mindestens ein Messserver**, auf dem iperf3 als Server läuft (`iperf3 -s`). Das kann ein eigener Rechner sein, oder Sie wählen einen öffentlichen Server aus der Liste in i-Tracker.
 - **Netzwerkverbindungen:**
   - vom i-Tracker-Rechner zum Messserver auf dessen iperf3-Port (meist 5201)
@@ -58,7 +58,7 @@ docker compose up -d
 
 **Anmelden:** Beim ersten Start legt i-Tracker den Benutzer `admin` mit einem zufälligen Startpasswort an. Es steht einmalig im Konsolenfenster. Läuft i-Tracker schon als Dienst, finden Sie es in der Datei `initial-admin-password.txt` im Programmordner. Nach der ersten Anmeldung vergeben Sie ein eigenes Passwort (mindestens 8 Zeichen). Löschen Sie die Datei danach.
 
-**iperf3 installieren:** Fehlt iperf3, zeigt der Statuspunkt oben rechts einen Hinweis. Als Administrator können Sie es dort mit einem Klick installieren lassen. Unter Windows geschieht das über winget. Danach kann ein Neustart des Dienstes nötig sein.
+**iperf3 installieren:** Mit dem Installer oder dem portablen ZIP für Windows ist iperf3 schon dabei, es liegt neben `i-tracker.exe`. Fehlt iperf3, zeigt der Statuspunkt oben rechts einen Hinweis. Als Administrator können Sie es dort mit einem Klick installieren lassen. Unter Windows geschieht das über winget. Danach kann ein Neustart des Dienstes nötig sein.
 
 **Ersten Messserver anlegen:** Unter **Server** legen Sie fest, wogegen gemessen wird, siehe [Messserver](#servers).
 

@@ -7,7 +7,8 @@
 // the files of a GitHub release in _release\packages\:
 //
 //	i-Tracker-Setup-<version>.exe                   the installer (cmd/i-tracker-setup)
-//	i-tracker-<version>-windows-amd64-portable.zip  i-tracker.exe, config.example.yaml, start.cmd, README.md, LICENSE, THIRD-PARTY-NOTICES.md
+//	i-tracker-<version>-windows-amd64-portable.zip  i-tracker.exe, iperf3.exe, cygwin1.dll, iperf3-licenses.txt, config.example.yaml,
+//	                                                start.cmd, README.md, LICENSE, THIRD-PARTY-NOTICES.md
 //	i-tracker-<version>-linux-amd64.tar.gz          i-tracker (0755), config.example.yaml, README.md, LICENSE, THIRD-PARTY-NOTICES.md
 //	i-tracker-<version>-linux-arm64.tar.gz          the same for arm64
 //	SHA256SUMS.txt                                  the digests of the four files, as sha256sum writes them
@@ -41,6 +42,8 @@ import (
 	"sort"
 	"strings"
 	"time"
+
+	"i-tracker/internal/iperfbundle"
 )
 
 // portableStart is start.cmd of the portable zip (CRLF, cmd.exe needs it).
@@ -104,7 +107,16 @@ func pack(rel, out string, now time.Time) ([]string, error) {
 	if err != nil {
 		return nil, err
 	}
-	win := append([]file{{name: "i-tracker.exe", body: exe}, {name: "start.cmd", body: []byte(portableStart)}}, common...)
+	win := []file{{name: "i-tracker.exe", body: exe}, {name: "start.cmd", body: []byte(portableStart)}}
+	// iperf3 for Windows next to i-tracker.exe, as in the setup (2026-11-30). Linux installs it from the distribution.
+	iperf, err := iperfbundle.Files(filepath.Join(rel, "cache"))
+	if err != nil {
+		return nil, err
+	}
+	for _, f := range iperf {
+		win = append(win, file{name: f.Name, body: f.Data})
+	}
+	win = append(win, common...)
 	outputs := map[string][]byte{}
 	if outputs[folder+"-windows-amd64-portable.zip"], err = zipFiles(folder, win, now); err != nil {
 		return nil, err

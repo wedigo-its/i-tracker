@@ -40,6 +40,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	"i-tracker/internal/iperfbundle"
 	"i-tracker/internal/winsetup"
 )
 
@@ -102,8 +103,15 @@ func build(exe, outDir string) (string, error) {
 	}
 	fmt.Printf("version %s (build %s)\n", version, buildDate)
 
+	// iperf3 for Windows next to i-tracker.exe (2026-11-30): pinned, fetched once into _release\cache, checked by hash.
+	iperf, err := iperfbundle.Files(filepath.Join(outDir, "cache"))
+	if err != nil {
+		return "", err
+	}
+	fmt.Printf("iperf3 %s for Windows included\n", iperfbundle.Version)
+
 	defer os.RemoveAll(filepath.FromSlash(payloadDir))
-	if err := writePayload(filepath.FromSlash(payloadDir), data, version); err != nil {
+	if err := writePayload(filepath.FromSlash(payloadDir), data, version, iperf); err != nil {
 		return "", err
 	}
 	// Before the resources exist: with the manifest of the setup this test binary would ask for administrator rights.
@@ -200,7 +208,7 @@ func setupFileName(version string) string {
 }
 
 // writePayload lays out what cmd/i-tracker-setup/payload.go reads.
-func writePayload(dir string, exe []byte, version string) error {
+func writePayload(dir string, exe []byte, version string, extra []iperfbundle.File) error {
 	if err := os.RemoveAll(dir); err != nil {
 		return err
 	}
@@ -225,6 +233,9 @@ func writePayload(dir string, exe []byte, version string) error {
 		return err
 	}
 	items = append(items, item{name: "i-tracker-setup-notices.txt", body: notices})
+	for _, f := range extra {
+		items = append(items, item{name: f.Name, body: f.Data, compress: !strings.HasSuffix(f.Name, ".txt")})
+	}
 	var manifest bytes.Buffer
 	for _, it := range items {
 		sum := sha256.Sum256(it.body)

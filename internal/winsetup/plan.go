@@ -179,11 +179,15 @@ func OwnedDir(name string) bool {
 
 // Owned says whether a file name in the program folder is i-Tracker's: the
 // binary and everything named after it (backups, update state, logs, TLS
-// files, the setup copy), the update staging files, and the files of the
-// default configuration.
+// files, the setup copy), the update staging files, the bundled iperf3 with
+// its Cygwin DLL and licence text (2026-11-30, also what an update set aside
+// under their names), and the files of the default configuration.
 func Owned(name string) bool {
 	lower := strings.ToLower(name)
 	if strings.HasPrefix(lower, "i-tracker") || strings.HasPrefix(lower, ".i-tracker-update-") {
+		return true
+	}
+	if strings.HasPrefix(lower, "iperf3") || lower == "cygwin1.dll" || strings.HasPrefix(lower, "cygwin1.dll.") {
 		return true
 	}
 	return slices.ContainsFunc(ownedNames, func(n string) bool { return strings.EqualFold(n, name) })

@@ -45,6 +45,26 @@ Modules compiled into `i-tracker` for the release targets windows/amd64, linux/a
 | modernc.org/memory | v1.8.0 | BSD-3-Clause | all |
 | modernc.org/sqlite | v1.34.5 | BSD-3-Clause + Public domain | all |
 
+## Bundled with the Windows installer and the portable zip
+
+Not part of the i-tracker binary: the Windows installer and the portable Windows
+zip put an unchanged iperf3 build next to `i-tracker.exe`, so i-Tracker can measure
+right after the installation, also as a service. The Linux archives and the Docker
+image do not contain these files.
+
+| Component | Version | License | Files |
+|---|---|---|---|
+| iperf3 (ESnet, LBNL), with cJSON | 3.22.1 | BSD-3-Clause (cJSON: MIT) | iperf3.exe |
+| Cygwin runtime | 3.6.12 | LGPL-3.0-or-later with the Cygwin linking exception | cygwin1.dll |
+
+Source of the binaries: the Windows build 3.22.1 of ar51an/iperf3-win-builds,
+https://github.com/ar51an/iperf3-win-builds/releases/tag/3.22.1
+(iperf-3.22.1-win64.zip, sha256 e6e4121d5bff91d13a07dc84c7cadf222cca93a5adcec3df21a03ca384604962).
+iperf3 source: https://github.com/esnet/iperf (tag 3.22.1). Cygwin source:
+https://cygwin.com/git/?p=newlib-cygwin.git (tag cygwin-3.6.12). The complete
+license texts (BSD-3-Clause, MIT, Cygwin linking exception, LGPL-3.0, GPL-3.0) are in
+`iperf3-licenses.txt` next to the two files.
+
 ## Data downloaded at runtime
 
 These databases are not part of the binary or the release packages. i-Tracker

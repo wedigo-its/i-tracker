@@ -210,6 +210,8 @@ func TestWhatTheUninstallTakes(t *testing.T) {
 		"i-tracker-tls.key": true, "i-tracker-setup.exe": true, ".i-tracker-update-123": true, "config.yaml": true,
 		"initial-admin-password.txt": true, "LICENSE": true, "other.exe": false, "notes.txt": false, "settings.yaml": false,
 		"data": false, "geoip": false,
+		"iperf3.exe": true, "cygwin1.dll": true, "iperf3-licenses.txt": true, "iperf3.exe.old-20261130": true,
+		"cygwin1.dll.old-20261130": true, "cygwin2.dll": false,
 	} {
 		if got := Owned(name); got != owned {
 			t.Errorf("Owned(%q) = %v", name, got)

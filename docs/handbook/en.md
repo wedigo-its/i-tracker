@@ -15,7 +15,7 @@ i-Tracker runs on one of your own computers and is used in the browser. It is fr
 ## requirements | Requirements
 
 - **A computer** running Windows that is always on, for example a small server or a VM. With Docker, Linux works too, see [Installation](#install).
-- **iperf3 version 3.17 or later.** i-Tracker does not include it but can install it at the push of a button (see [Setup](#setup)).
+- **iperf3 version 3.17 or later.** The Windows installer and the portable Windows zip include iperf3. On other systems you install it yourself, or i-Tracker installs it at the push of a button (see [Setup](#setup)).
 - **At least one test server** running iperf3 as a server (`iperf3 -s`). This can be a computer of your own, or you pick a public server from the list in i-Tracker.
 - **Network connections:**
   - from the i-Tracker computer to the test server on its iperf3 port (usually 5201)
@@ -58,7 +58,7 @@ docker compose up -d
 
 **Log in:** On the first start, i-Tracker creates the user `admin` with a random initial password. It is shown once in the console window. If i-Tracker already runs as a service, you find it in the file `initial-admin-password.txt` in the program folder. After the first login, choose your own password (at least 8 characters). Delete the file afterwards.
 
-**Install iperf3:** If iperf3 is missing, the status dot at the top right shows a hint. As an administrator you can have it installed there with one click. On Windows this uses winget. A restart of the service may be needed afterwards.
+**Install iperf3:** With the Windows installer or the portable Windows zip, iperf3 is already there, next to `i-tracker.exe`. If iperf3 is missing, the status dot at the top right shows a hint. As an administrator you can have it installed there with one click. On Windows this uses winget. A restart of the service may be needed afterwards.
 
 **Add the first test server:** Under **Servers** you set what to measure against, see [Test servers](#servers).
 

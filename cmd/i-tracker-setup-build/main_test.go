@@ -10,6 +10,8 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"i-tracker/internal/iperfbundle"
 )
 
 func TestSetupFileName(t *testing.T) {
@@ -53,14 +55,16 @@ func TestWritePayload(t *testing.T) {
 	// The notices are read relative to the repository root.
 	t.Chdir(filepath.Join(root, "..", ".."))
 	dir := filepath.Join(t.TempDir(), "payload")
-	if err := writePayload(dir, []byte("MZ program"), "v1.0.12.61+88512ed"); err != nil {
+	extra := []iperfbundle.File{{Name: "cygwin1.dll", Data: []byte("MZ dll")}, {Name: "iperf3.exe", Data: []byte("MZ iperf3")},
+		{Name: iperfbundle.LicenseName, Data: []byte("licences")}}
+	if err := writePayload(dir, []byte("MZ program"), "v1.0.12.61+88512ed", extra); err != nil {
 		t.Fatal(err)
 	}
 	manifest, err := os.ReadFile(filepath.Join(dir, "manifest.txt"))
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{" i-tracker.exe\n", " i-tracker-setup-notices.txt\n"} {
+	for _, want := range []string{" i-tracker.exe\n", " i-tracker-setup-notices.txt\n", " iperf3.exe\n", " cygwin1.dll\n", " iperf3-licenses.txt\n"} {
 		if !strings.Contains(string(manifest), want) {
 			t.Errorf("manifest without %q:\n%s", want, manifest)
 		}
@@ -69,7 +73,9 @@ func TestWritePayload(t *testing.T) {
 	if err != nil || !strings.Contains(string(notices), "SIL OPEN FONT LICENSE") || !strings.Contains(string(notices), "The Go Authors") {
 		t.Fatalf("notices %v", err)
 	}
-	if _, err := os.Stat(filepath.Join(dir, "i-tracker.exe.gz")); err != nil {
-		t.Fatal("the program is not compressed")
+	for _, name := range []string{"i-tracker.exe.gz", "iperf3.exe.gz", "cygwin1.dll.gz", "iperf3-licenses.txt"} {
+		if _, err := os.Stat(filepath.Join(dir, name)); err != nil {
+			t.Fatalf("payload lacks %s (binaries compressed, texts plain)", name)
+		}
 	}
 }
