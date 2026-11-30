@@ -14,7 +14,7 @@ i-Tracker läuft auf einem Ihrer eigenen Rechner und wird im Browser bedient. Es
 
 ## requirements | Voraussetzungen
 
-- **Ein Rechner** mit Windows, der dauerhaft läuft, zum Beispiel ein kleiner Server oder eine VM. Mit Docker geht auch Linux, siehe [Installation](#install).
+- **Ein Rechner** mit Windows oder Linux, der dauerhaft läuft, zum Beispiel ein kleiner Server oder eine VM, siehe [Installation](#install).
 - **iperf3 ab Version 3.17.** Der Installer und das portable ZIP für Windows bringen iperf3 mit. Auf anderen Systemen installieren Sie es selbst, oder i-Tracker installiert es auf Knopfdruck (siehe [Einrichtung](#setup)).
 - **Mindestens ein Messserver**, auf dem iperf3 als Server läuft (`iperf3 -s`). Das kann ein eigener Rechner sein, oder Sie wählen einen öffentlichen Server aus der Liste in i-Tracker.
 - **Netzwerkverbindungen:**
@@ -26,29 +26,48 @@ i-Tracker läuft auf einem Ihrer eigenen Rechner und wird im Browser bedient. Es
 
 ## install | Installation
 
-Legen Sie die Programmdatei in einen eigenen Ordner, zum Beispiel `C:\Program Files\i-Tracker`. Einstellungen und Messdaten legt i-Tracker in diesem Ordner an.
+Fertige Pakete finden Sie auf der [Release-Seite bei GitHub](https://github.com/wedigo-its/i-tracker/releases). Zu jedem Release gehört `SHA256SUMS.txt` mit den Prüfsummen aller Dateien.
 
-Starten Sie i-Tracker beim ersten Mal von Hand. Dabei entstehen die Einstellungsdatei und das Startpasswort.
+### Windows mit Installer
+
+Starten Sie `i-Tracker-Setup-<version>.exe` mit Administratorrechten. Der Installer legt i-Tracker nach `C:\Program Files\i-Tracker`, richtet den Windows-Dienst ein, startet ihn und öffnet am Ende die Oberfläche unter `http://localhost:8000`. Im Startmenü finden Sie danach eine Verknüpfung zur Oberfläche.
+
+Das Startpasswort für `admin` steht in der Datei `initial-admin-password.txt` im Programmordner, siehe [Einrichtung](#setup). Von anderen Rechnern erreichen Sie i-Tracker unter `http://<rechnername>:8000`. Geben Sie dafür Port 8000 in der Firewall frei.
+
+Starten Sie den Installer auf einem Rechner, auf dem i-Tracker schon läuft, aktualisiert oder repariert er die Installation. Einstellungen und Messdaten bleiben erhalten. Startet die neue Version nicht, läuft wieder die vorige. Entfernen können Sie i-Tracker unter **Apps & Features**.
+
+Für Skripte und Softwareverteilung:
 
 ```windows
-cd "C:\Program Files\i-Tracker"
-.\i-tracker.exe
+i-Tracker-Setup-<version>.exe --silent
+i-Tracker-Setup-<version>.exe --uninstall
 ```
 
-Danach öffnen Sie die Oberfläche im Browser unter `http://localhost:8000`, von anderen Rechnern unter `http://<rechnername>:8000`. Geben Sie dafür Port 8000 in der Firewall frei.
+`--silent` läuft ohne Fenster und ohne Browser. Das Ergebnis steht im Rückgabewert und im Setup-Protokoll. `--uninstall` entfernt i-Tracker vollständig, auch Einstellungen, Datenbank und Protokolle.
 
-### Als Dienst einrichten
+### Windows portabel
 
-Damit i-Tracker dauerhaft misst, auch nach einem Neustart, richten Sie es als Windows-Dienst ein. Dafür brauchen Sie Administratorrechte.
+Entpacken Sie `i-tracker-<version>-windows-amd64-portable.zip` in einen beliebigen Ordner und starten Sie `start.cmd` (oder `i-tracker.exe`). Einstellungen, Datenbank und Standortdaten legt i-Tracker in diesem Ordner an. Das Startpasswort steht dabei einmalig im Konsolenfenster.
+
+Damit i-Tracker dauerhaft misst, auch nach einem Neustart, richten Sie es aus diesem Ordner als Windows-Dienst ein. Dafür brauchen Sie Administratorrechte.
 
 ```windows
 .\i-tracker.exe service install
 .\i-tracker.exe service start
 ```
 
+### Linux
+
+Entpacken Sie `i-tracker-<version>-linux-amd64.tar.gz` (oder `-arm64`) in einen eigenen Ordner, zum Beispiel `/opt/i-tracker`. Starten Sie `./i-tracker` dort einmal von Hand oder richten Sie gleich den systemd-Dienst ein. iperf3 ab Version 3.17 und Traceroute installieren Sie selbst, zum Beispiel unter Debian 13 mit `apt install iperf3 traceroute`.
+
+```linux
+sudo ./i-tracker service install
+sudo ./i-tracker service start
+```
+
 ### Mit Docker
 
-Für Linux gibt es eine Docker-Vorlage im Quellcode (`Dockerfile`, `docker-compose.yml`). Das Abbild enthält iperf3 und Traceroute bereits. Alle Daten liegen im Volume `/data`. Diese Variante ist noch neu und weniger erprobt als die Installation unter Windows.
+Für Linux gibt es außerdem eine Docker-Vorlage im Quellcode (`Dockerfile`, `docker-compose.yml`). Das Abbild enthält iperf3 und Traceroute bereits. Alle Daten liegen im Volume `/data`. Diese Variante ist noch neu und weniger erprobt als die Installation unter Windows.
 
 ```docker
 docker compose up -d
@@ -136,7 +155,7 @@ Im Bereich **Admin** räumen Sie auch auf: Messungen und Wegverfolgungen älter 
 
 ## updates | Updates
 
-i-Tracker hält sich selbst aktuell. Es schaut regelmäßig auf www.wedigo.net nach, ob es eine neue Version gibt, prüft, dass sie wirklich von uns stammt, und installiert sie. Ihre Daten bleiben erhalten. Die Datenbank wird beim Start bei Bedarf automatisch angepasst.
+i-Tracker hält sich selbst aktuell. Es schaut regelmäßig auf www.wedigo.net nach, ob es eine neue Version gibt, prüft, dass sie wirklich von uns stammt, und installiert sie. Von selbst installiert es höchstens eine neue Version am Tag, gezählt ab dem letzten Update. Ihre Daten bleiben erhalten. Die Datenbank wird beim Start bei Bedarf automatisch angepasst.
 
 Wie das abläuft, legen Sie in der Einstellung `update.mode` fest:
 
