@@ -15,7 +15,7 @@ const Key = `SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\i-Tracker`
 const (
 	DisplayName = "i-Tracker"
 	Publisher   = "wedigo it solutions"
-	HelpLink    = "https://www.wedigo.net/"
+	HelpLink    = "https://wedigo.net/"
 )
 
 // Entry is what the setup writes.
